@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "workspaceId": "697e495c3f31e31d6c57947c",
+  "profileUrl": "https://www.linkedin.com/in/williamhgates/",
+  "creditsRemaining": 32,
+  "person": {
+    "linkedinId": "ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc",
+    "username": "williamhgates",
+    "firstName": "Bill",
+    "lastName": "Gates",
+    "fullName": "Bill Gates",
+    "headline": "Chair, Gates Foundation and Founder, Breakthrough Energy",
+    "summary": "Chair of the Gates Foundation. Founder of Breakthrough Energy. Co-founder of Microsoft. Voracious reader. Avid traveler. Active blogger.",
+    "geoCountry": "United States",
+    "geoCity": "Seattle, Washington",
+    "geoFull": "Seattle, Washington, United States",
+    "profilePicture": "https://scrapetable.b-cdn.net/linkedin-people/linkedin-profile-williamhgates-1772264632323.jpg",
+    "connections": null,
+    "followers": null,
+    "skills": [],
+    "education": [
+      {
+        "schoolName": "Harvard University",
+        "schoolId": "1646",
+        "startYear": 1973,
+        "endYear": 1975
+      },
+      {
+        "schoolName": "Lakeside School",
+        "schoolId": "30288"
+      }
+    ],
+    "positions": [
+      {
+        "title": "Co-chair",
+        "companyName": "Gates Foundation",
+        "companyId": 8736,
+        "companyIndustry": "Non-profit Organization Management",
+        "companyStaffCountRange": "1001 - 5000",
+        "startYear": 2000
+      },
+      {
+        "title": "Founder",
+        "companyName": "Breakthrough Energy ",
+        "companyId": 19141006,
+        "companyIndustry": "Management Consulting",
+        "companyStaffCountRange": "51 - 200",
+        "startYear": 2015
+      },
+      {
+        "title": "Co-founder",
+        "companyName": "Microsoft",
+        "companyId": 1035,
+        "companyIndustry": "Computer Software",
+        "companyStaffCountRange": "10001+",
+        "startYear": 1975
+      }
+    ],
+    "profileUrl": "https://www.linkedin.com/in/williamhgates/",
+    "isCreator": true,
+    "isPremium": true
+  }
+}

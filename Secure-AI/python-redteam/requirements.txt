@@ -1,0 +1,12 @@
+requests
+deepteam
+colorama
+boto3
+python-dotenv
+flask
+transformers
+adversarial-robustness-toolbox
+numpy
+scikit-learn
+# Observability
+langfuse

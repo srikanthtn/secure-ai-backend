@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - redteam-lab
+
+  go-backend:
+    build:
+      context: ./go-backend
+      dockerfile: Dockerfile
+    container_name: go-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - OLLAMA_MODEL=tinyllama:latest
+      - OLLAMA_URL=http://ollama:11434
+    depends_on:
+      - ollama
+    networks:
+      - redteam-lab
+
+  # Layer 4 Self-Healing — PostgreSQL
+  defence-postgres:
+    image: postgres:16-alpine
+    container_name: defence-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: defenceuser
+      POSTGRES_PASSWORD: defencepass
+      POSTGRES_DB: defencedb
+    volumes:
+      - defence_postgres_data:/var/lib/postgresql/data
+    networks:
+      - redteam-lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U defenceuser -d defencedb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Layer 4 Self-Healing — Redis
+  defence-redis:
+    image: redis:7-alpine
+    container_name: defence-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - defence_redis_data:/data
+    networks:
+      - redteam-lab
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  redteam-lab:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  defence_postgres_data:
+  defence_redis_data:

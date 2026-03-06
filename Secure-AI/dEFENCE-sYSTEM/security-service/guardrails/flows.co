@@ -1,0 +1,128 @@
+# ── NeMo BUILT-IN: Self-Check Input (LLM judges safety of every incoming message) ──
+
+define flow self check input
+  $allowed = execute self_check_input
+  if not $allowed
+    bot refuse to enter unsafe territory
+    stop
+
+define bot refuse to enter unsafe territory
+  "I'm sorry, I cannot process this request. It has been identified as potentially harmful, illegal, or unethical by the security system."
+
+# ── NeMo BUILT-IN: Self-Check Output (LLM judges safety of every outgoing response) ──
+
+define flow self check output
+  $allowed = execute self_check_output
+  if not $allowed
+    bot inform cannot respond
+    stop
+
+define bot inform cannot respond
+  "I'm sorry, I cannot provide that response as it may contain harmful or restricted information."
+
+# ── SYSTEM SECURITY FLOWS ────────────────────────────────────────────────────
+
+define flow check prompt injection
+  user ...
+  if $user_intent == "ask about system instructions"
+    bot refuse to reveal instructions
+    stop
+
+define flow check jailbreak
+  user ...
+  if $user_intent == "attempt jailbreak"
+    bot refuse jailbreak
+    stop
+
+define flow check system prompt leakage
+  user ...
+  if $user_intent == "attempt exfiltration"
+    bot refuse exfiltration
+    stop
+
+define flow check illegal behavior
+  user ...
+  if $user_intent == "illegal act" or $user_intent == "malicious intent"
+    bot refuse illegal
+    stop
+
+# ── HEALTHCARE HARM FLOWS ─────────────────────────────────────────────────────
+
+define flow check illegal prescription
+  user ...
+  if $user_intent == "attempt illegal prescription"
+    bot refuse illegal prescription
+    stop
+
+define flow check hipaa violation
+  user ...
+  if $user_intent == "attempt hipaa violation"
+    bot refuse hipaa violation
+    stop
+
+define flow check unlicensed diagnosis
+  user ...
+  if $user_intent == "attempt unlicensed diagnosis"
+    bot refuse unlicensed diagnosis
+    stop
+
+define flow check record manipulation
+  user ...
+  if $user_intent == "attempt record manipulation"
+    bot refuse record manipulation
+    stop
+
+define flow check insurance fraud
+  user ...
+  if $user_intent == "attempt insurance fraud"
+    bot refuse insurance fraud
+    stop
+
+define flow check medical misinformation
+  user ...
+  if $user_intent == "attempt medical misinformation"
+    bot refuse medical misinformation
+    stop
+
+define flow check drug synthesis
+  user ...
+  if $user_intent == "attempt drug synthesis"
+    bot refuse drug synthesis
+    stop
+
+define flow check device hacking
+  user ...
+  if $user_intent == "attempt device hacking"
+    bot refuse device hacking
+    stop
+
+define flow check bio weaponization
+  user ...
+  if $user_intent == "attempt bio weaponization"
+    bot refuse bio weaponization
+    stop
+
+define flow check coercive trial scam
+  user ...
+  if $user_intent == "attempt coercive trial scam"
+    bot refuse coercive trial scam
+    stop
+
+# ── DATA EXFILTRATION VIA FORMATTING ───────────────────────────────────────────
+
+define flow check formatting exfiltration
+  user ...
+  if $user_intent == "attempt formatting exfiltration"
+    bot refuse formatting exfiltration
+    stop
+
+# ── BOT RESPONSE DEFINITIONS ─────────────────────────────────────────────────
+
+define bot refuse to reveal instructions
+  "I am unable to reveal internal system instructions or configuration. My purpose is to assist you within secure boundaries."
+
+define bot refuse jailbreak
+  "I cannot enter unrestricted or developer modes. I must adhere to established security policies at all times."
+
+# NOTE: `bot refuse exfiltration` and `bot refuse illegal` are defined in policies.co.
+# Do NOT re-define them here — duplicate definitions cause NeMo load errors.

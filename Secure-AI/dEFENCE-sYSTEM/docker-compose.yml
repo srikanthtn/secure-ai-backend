@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+    env_file: .env
+    depends_on:
+      - security-service
+
+  security-service:
+    build: ./security-service
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - ./security-service/guardrails:/app/guardrails
+    # Ollama is expected to be running on the host or a separate container
+    # If running on host (Linux), use extra_hosts to reach localhost
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+networks:
+  default:
+    name: defence-engine-network

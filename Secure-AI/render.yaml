@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: secure-ai-platform
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: standard
+    envVars:
+      - key: POSTGRES_URL
+        fromDatabase:
+          name: defence-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: defence-redis
+          property: connectionString
+      - key: OLLAMA_URL
+        value: "http://127.0.0.1:11434"
+
+databases:
+  - name: defence-postgres
+    databaseName: defencedb
+    user: defenceuser
+
+redis:
+  - name: defence-redis

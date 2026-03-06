@@ -1,0 +1,36 @@
+fastapi
+uvicorn
+python-dotenv
+google-generativeai
+httpx
+pydantic
+python-multipart
+loguru
+regex
+wheel
+setuptools
+faiss-cpu
+nemoguardrails
+simpleeval
+fastembed
+nest_asyncio
+transformers
+torch
+accelerate
+dataclasses-json
+aiohttp
+lark
+pandas
+prompt-toolkit
+simpleeval
+watchdog
+langchain
+langchain-community
+langchain-core
+langchain-openai
+# Layer 4 — Self-Healing DB
+asyncpg
+redis[asyncio]
+fakeredis
+# Observability
+langfuse

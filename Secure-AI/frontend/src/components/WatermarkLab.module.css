@@ -1,0 +1,440 @@
+/* ── Page Wrapper ─ holds toggle bar + container ─────────────────── */
+.pageWrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    gap: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.2fr;
+    grid-template-rows: 1fr;
+    gap: 32px;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.leftSidebar,
+.rightSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panelLabel {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+}
+
+.card {
+    padding: 32px;
+}
+
+/* GAUGE STYLES - FIXED V3 */
+.gaugeCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 24px;
+}
+
+.gaugeContainer {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 10px 0 24px;
+}
+
+.gauge {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.gaugeBg {
+    fill: none;
+    stroke: var(--bg-surface);
+    stroke-width: 8;
+}
+
+.gaugeFill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gaugeValue {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.statusPill {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border-main);
+}
+
+.statusPill[data-active='true'] {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-color: var(--success);
+}
+
+/* CONSOLE STYLES */
+.mainConsole {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.consoleHeader {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tabGroup {
+    display: flex;
+    background: var(--bg-surface);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.tab {
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.activeTab {
+    background: var(--bg-panel);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.screenArea {
+    flex: 1;
+    background: #ffffff;
+    margin: 24px;
+    border-radius: 12px;
+    padding: 32px;
+    font-family: var(--font-mono);
+    position: relative;
+    border: 1px solid #e2e8f0;
+    overflow-y: auto;
+}
+
+.prompt {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.output {
+    color: #1e293b;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.inputArea {
+    padding: 24px 32px;
+    display: flex;
+    gap: 16px;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-main);
+    flex-shrink: 0;
+}
+
+.commandInput {
+    flex: 1;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    outline: none;
+}
+
+/* FORENSIC LOGIC */
+.logicCard {
+    background: var(--bg-panel);
+    padding: 24px;
+}
+
+.logicHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.logicText {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+}
+
+.keyLabel {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.keyValue {
+    background: var(--bg-surface);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+}
+
+/* PARAMETERS */
+.paramGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.paramLabel {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+/* .paramRow, .paramActive  ─  defined below in Algorithm Selector section */
+
+
+.sliderContainer {
+    margin-top: 20px;
+}
+
+.slider {
+    width: 100%;
+    accent-color: var(--primary);
+}
+
+/* ── Algorithm Selector ─────────────────────────────────────────────────── */
+
+.algoName {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.paramRow {
+    background: var(--bg-surface);
+    padding: 10px 10px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.paramActive {
+    background: var(--bg-panel);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.algoBadge {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+.algoLabel {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+}
+
+/* ── Page-Level Mode Toggle ─────────────────────────────────────────────── */
+
+.pageToggleBar {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: var(--bg-surface);
+    border-radius: 14px;
+    margin-bottom: 18px;
+    width: fit-content;
+    border: 1px solid var(--border-main);
+    flex-shrink: 0;
+}
+
+.pageTab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 900;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pageTab:hover {
+    color: var(--text-main);
+    background: var(--bg-panel);
+}
+
+.pageTabActive {
+    background: var(--bg-panel);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm), 0 0 0 1px rgba(var(--primary-rgb, 99 102 241), 0.2);
+}
+
+/* ── Copy / Clear Buttons ────────────────────────────────────────────────── */
+
+.copyBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-main);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copyBtn:hover {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border-color: var(--primary);
+}
+
+.clearBtn {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-main);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.clearBtn:hover {
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

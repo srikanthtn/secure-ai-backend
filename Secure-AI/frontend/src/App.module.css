@@ -1,0 +1,269 @@
+/* ─── APP SHELL ───────────────────────────────────────────── */
+.app {
+   display: flex;
+   flex-direction: row;
+   height: 100vh;
+   overflow: hidden;
+   background: var(--bg-app);
+   transition: background-color var(--transition);
+}
+
+/* ─── APP RIGHT (header + content) ───────────────────────── */
+.appRight {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   min-width: 0;
+}
+
+/* ─── HEADER ──────────────────────────────────────────────── */
+.header {
+   height: var(--header-height);
+   background: var(--bg-header);
+   backdrop-filter: blur(20px) saturate(180%);
+   -webkit-backdrop-filter: blur(20px) saturate(180%);
+   border-bottom: 1px solid var(--border-main);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 0 28px;
+   flex-shrink: 0;
+   z-index: 100;
+   box-shadow: var(--shadow-sm), 0 1px 0 rgba(37, 99, 235, 0.1);
+   position: relative;
+   transition: background-color var(--transition), border-color var(--transition);
+}
+
+/* Subtle top accent bar */
+.header::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 2px;
+   background: linear-gradient(90deg, var(--primary-600), var(--accent-cyan), var(--primary-600));
+   background-size: 200% 100%;
+   animation: shimmer 3s linear infinite;
+   opacity: 0.9;
+}
+
+/* ─── HEADER LEFT ─────────────────────────────────────────── */
+.headerLeft {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+}
+
+.logoPremium {
+   width: 38px;
+   height: 38px;
+   background: linear-gradient(135deg, var(--primary-600), var(--accent-cyan));
+   color: white;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: var(--font-head);
+   font-weight: 900;
+   font-size: 17px;
+   border-radius: 11px;
+   box-shadow:
+      0 4px 12px var(--primary-glow),
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+   transition: transform var(--transition-spring), box-shadow var(--transition-fast);
+   cursor: pointer;
+   position: relative;
+   overflow: hidden;
+   user-select: none;
+}
+
+.logoPremium::after {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 50%;
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 11px 11px 0 0;
+}
+
+.logoPremium:hover {
+   transform: scale(1.12) rotate(-6deg);
+   box-shadow: 0 8px 24px var(--primary-glow), 0 0 12px var(--primary-glow);
+}
+
+.headerTitle {
+   font-family: var(--font-head);
+   font-size: 24px;
+   font-weight: 900;
+   color: var(--text-main);
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+   position: relative;
+}
+
+.headerBadge {
+   font-size: 10px;
+   font-weight: 700;
+   background: var(--primary-glow-sm);
+   color: var(--primary-400);
+   border: 1px solid rgba(59, 130, 246, 0.25);
+   border-radius: var(--radius-full);
+   padding: 2px 8px;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+}
+
+/* ─── HEADER RIGHT ────────────────────────────────────────── */
+.headerRight {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.iconBtn {
+   width: 36px;
+   height: 36px;
+   border-radius: 10px;
+   border: 1px solid var(--border-main);
+   background: var(--bg-surface);
+   color: var(--text-dim);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   transition: all var(--transition-fast);
+   flex-shrink: 0;
+}
+
+.iconBtn:hover {
+   background: var(--primary-glow-sm);
+   border-color: var(--primary);
+   color: var(--primary);
+   transform: translateY(-1px);
+   box-shadow: var(--shadow-sm);
+}
+
+/* ─── USER PROFILE ────────────────────────────────────────── */
+.userProfile {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   background: var(--bg-surface);
+   border: 1px solid var(--border-main);
+   border-radius: var(--radius-md);
+   padding: 5px 10px 5px 8px;
+   transition: all var(--transition-fast);
+}
+
+.userProfile:hover {
+   border-color: var(--primary);
+   background: var(--primary-glow-sm);
+}
+
+.userInfo {
+   display: flex;
+   align-items: center;
+   gap: 7px;
+   color: var(--text-dim);
+   font-size: 13px;
+   font-weight: 600;
+}
+
+.userAvatar {
+   width: 26px;
+   height: 26px;
+   border-radius: 50%;
+   background: linear-gradient(135deg, var(--primary-600), var(--accent-cyan));
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   color: white;
+   font-size: 11px;
+   font-weight: 800;
+   flex-shrink: 0;
+   box-shadow: 0 2px 6px var(--primary-glow-sm);
+}
+
+.userLogout {
+   width: 28px;
+   height: 28px;
+   border: none;
+   background: transparent;
+   color: var(--text-muted);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 7px;
+   cursor: pointer;
+   transition: all var(--transition-fast);
+}
+
+.userLogout:hover {
+   background: rgba(239, 68, 68, 0.12);
+   color: var(--danger);
+}
+
+.divider {
+   width: 1px;
+   height: 28px;
+   background: var(--border-main);
+}
+
+/* ─── MAIN + CONTENT ──────────────────────────────────────── */
+.contentWrapper {
+   flex: 1;
+   display: flex;
+   overflow: hidden;
+   padding: 20px;
+   gap: 20px;
+   background: var(--bg-app);
+   transition: background-color var(--transition);
+   position: relative;
+}
+.contentWrapper:has(.nbFullscreen) {
+   padding: 0;
+   gap: 0;
+   background: #050c1a;
+}
+.contentWrapper:has(.nbFullscreen)::before { display: none; }
+
+/* Subtle dot grid background */
+.contentWrapper::before {
+   content: '';
+   position: absolute;
+   inset: 0;
+   background-image: radial-gradient(circle, var(--border-main) 1px, transparent 1px);
+   background-size: 32px 32px;
+   opacity: 0.5;
+   pointer-events: none;
+}
+
+/* ─── RESET BUTTON ────────────────────────────────────────── */
+.btnReset {
+   display: flex;
+   align-items: center;
+   gap: 7px;
+   height: 36px;
+   padding: 0 14px;
+   background: var(--bg-surface);
+   border: 1px solid var(--border-main);
+   color: var(--text-dim);
+   font-family: var(--font-sans);
+   font-size: 12px;
+   font-weight: 600;
+   border-radius: 10px;
+   cursor: pointer;
+   transition: all var(--transition-fast);
+   letter-spacing: 0.03em;
+}
+
+.btnReset:hover {
+   background: rgba(239, 68, 68, 0.1);
+   color: var(--danger);
+   border-color: var(--danger);
+   transform: translateY(-1px);
+   box-shadow: 0 4px 12px var(--danger-glow);
+}

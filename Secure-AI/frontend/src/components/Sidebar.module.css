@@ -1,0 +1,164 @@
+/* ─── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+   width: var(--sidebar-width);
+   min-width: var(--sidebar-width);
+   max-width: var(--sidebar-width);
+   height: 100vh;
+   background: var(--bg-sidebar);
+   border-right: 1px solid rgba(59, 130, 246, 0.12);
+   display: flex;
+   flex-direction: column;
+   align-items: stretch;
+   padding: 28px 0 28px;
+   flex-shrink: 0;
+   flex-grow: 0;
+   position: sticky;
+   top: 0;
+   left: 0;
+   z-index: 200;
+   overflow: hidden;
+   transition: background-color var(--transition), border-color var(--transition);
+}
+
+/* Ambient glow at top */
+.sidebar::before {
+   content: '';
+   position: absolute;
+   top: -30px;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 80px;
+   height: 80px;
+   background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+   pointer-events: none;
+   border-radius: 50%;
+}
+
+/* ─── SIDEBAR LOGO ────────────────────────────────────────── */
+.logo {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 0 20px;
+   margin-bottom: 32px;
+   cursor: pointer;
+   user-select: none;
+}
+
+.logoIcon {
+   width: 42px;
+   height: 42px;
+   background: linear-gradient(135deg, var(--primary-600), var(--accent-cyan));
+   color: white;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: var(--font-head);
+   font-weight: 900;
+   font-size: 20px;
+   border-radius: 12px;
+   flex-shrink: 0;
+   box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.logoText {
+   font-family: var(--font-head);
+   font-size: 17px;
+   font-weight: 800;
+   color: white;
+   letter-spacing: 0.05em;
+   text-transform: uppercase;
+}
+
+/* ─── SIDEBAR NAV ─────────────────────────────────────────── */
+.navGroup {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   width: 100%;
+   padding: 0 12px;
+}
+
+.iconBtn {
+   width: 100%;
+   height: 52px;
+   background: transparent;
+   border: none;
+   color: rgba(255, 255, 255, 0.5);
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   padding: 0 14px;
+   border-radius: 12px;
+   cursor: pointer;
+   transition: all var(--transition-fast);
+   position: relative;
+   text-align: left;
+}
+
+.iconBtn:hover {
+   color: rgba(255, 255, 255, 0.9);
+   background: rgba(59, 130, 246, 0.15);
+}
+
+.iconBtn svg {
+   flex-shrink: 0;
+   width: 22px;
+   height: 22px;
+   transition: transform var(--transition-spring);
+}
+
+.iconBtn:hover svg {
+   transform: scale(1.12);
+}
+
+.navLabel {
+   font-family: var(--font-sans);
+   font-size: 14px;
+   font-weight: 600;
+   letter-spacing: 0.02em;
+   color: inherit;
+   white-space: nowrap;
+}
+
+/* ─── ACTIVE STATE ────────────────────────────────────────── */
+.active {
+   color: white !important;
+   background: rgba(37, 99, 235, 0.28) !important;
+   box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35) inset;
+}
+
+.active::before {
+   content: '';
+   position: absolute;
+   left: -10px;
+   top: 50%;
+   transform: translateY(-50%);
+   width: 3px;
+   height: 22px;
+   background: linear-gradient(180deg, var(--primary-400), var(--accent-cyan));
+   border-radius: 0 3px 3px 0;
+   box-shadow: 2px 0 10px var(--primary-glow);
+}
+
+/* tooltip hidden — labels are always visible */
+.iconBtn::after { display: none; }
+
+/* ─── SIDEBAR DIVIDER ─────────────────────────────────────── */
+.sidebarDivider {
+   width: calc(100% - 20px);
+   margin: 8px 10px;
+   height: 1px;
+   background: rgba(59, 130, 246, 0.15);
+   border-radius: 99px;
+}
+
+/* ─── SIDEBAR FOOTER ──────────────────────────────────────── */
+.sidebarFooter {
+   margin-top: 0;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   width: 100%;
+   padding: 0 12px;
+}

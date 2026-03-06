@@ -1,0 +1,63 @@
+worker_processes 1;
+daemon off;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include mime.types;
+    sendfile on;
+
+    server {
+        # PORT is replaced via envsubst at startup
+        listen ${PORT};
+        server_name _;
+
+        root /usr/share/nginx/html;
+        index index.html;
+
+        client_max_body_size 50M;
+
+        # Serve static frontend
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        # Proxy to go-backend (8086)
+        location /api/ {
+            rewrite ^/api/(.*) /$1 break;
+            proxy_pass http://127.0.0.1:8086/;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_buffering off;
+        }
+
+        # Proxy to agent_discovery (8090)
+        location /api-discovery/ {
+            rewrite ^/api-discovery/(.*) /$1 break;
+            proxy_pass http://127.0.0.1:8090/;
+            proxy_set_header Host $host;
+        }
+
+        # Proxy to dEFENCE-sYSTEM (8091 for giskard)
+        location /giskard/ {
+            rewrite ^/giskard/(.*) /$1 break;
+            proxy_pass http://127.0.0.1:8091/;
+            proxy_set_header Host $host;
+        }
+
+        location /defense/ {
+            rewrite ^/defense/(.*) /$1 break;
+            # Preserving the vite.config.js mapping exactly
+            proxy_pass http://127.0.0.1:8001/;
+            proxy_set_header Host $host;
+        }
+
+        location /ollama/ {
+            rewrite ^/ollama/(.*) /$1 break;
+            proxy_pass http://127.0.0.1:11434/;
+            proxy_set_header Host $host;
+        }
+    }
+}
